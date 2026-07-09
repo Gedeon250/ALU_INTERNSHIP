@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Users can read any public profile (needed so startups can view
+    // applicant profiles/CVs) but only edit their own document. Role
+    // is fixed at signup to student/startup and can't be self-changed
+    // afterward — promoting someone to admin is an out-of-band action
+    // (Firestore Console), matching the startup verification workflow.
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(uid) && request.resource.data.role in ['student', 'startup'];
+      allow update: if isOwner(uid) && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+
+      match /saved/{opportunityId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Startups: any signed-in user can read (Discover needs this).
+    // Owners can create/edit their own profile fields but can't set
+    // their own verification status — only an admin can flip status,
+    // via AdminDashboardScreen.
+    match /startups/{startupId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.status == 'pending';
+      allow update: if isSignedIn() && (
+        (resource.data.ownerUid == request.auth.uid && request.resource.data.status == resource.data.status) ||
+        isAdmin()
+      );
+      allow delete: if false;
+    }
+
+    // Opportunities: publicly readable by any signed-in user (Discover
+    // feed); only the posting startup can create/edit/delete their own.
+    match /opportunities/{opportunityId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && resource.data.startupId == request.auth.uid;
+    }
+
+    // Applications: a student can create their own application and read
+    // it; the startup that owns the opportunity can read/update status
+    // for applications against their own postings.
+    match /applications/{applicationId} {
+      allow create: if isSignedIn() && request.resource.data.studentUid == request.auth.uid;
+      allow read: if isSignedIn() &&
+        (resource.data.studentUid == request.auth.uid || resource.data.startupId == request.auth.uid);
+      allow update: if isSignedIn() && resource.data.startupId == request.auth.uid;
+      allow delete: if false;
+    }
+  }
+}

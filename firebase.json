@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "alu-internships-v2",
+          "appId": "1:743429909210:android:f7b5368affda5aa61413e3",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "alu-internships-v2",
+          "configurations": {
+            "android": "1:743429909210:android:f7b5368affda5aa61413e3",
+            "ios": "1:743429909210:ios:b1dc2965bff31ab71413e3",
+            "web": "1:743429909210:web:45409c03585608de1413e3"
+          }
+        }
+      }
+    }
+  }
+}
