@@ -3,8 +3,11 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../models/application.dart';
+import '../../models/user_profile.dart';
 import '../../providers/application_provider.dart';
+import '../../providers/auth_provider.dart';
 import '../../widgets/empty_state.dart';
+import '../startup/applicant_detail_screen.dart';
 
 class ApplicationsScreen extends StatefulWidget {
   const ApplicationsScreen({super.key});
@@ -17,23 +20,77 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
   @override
   Widget build(BuildContext context) {
     final appProvider = context.watch<ApplicationProvider>();
+    final role = context.watch<AppAuthProvider>().profile?.role;
+    final isStartup = role == UserRole.startup;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Applications', style: AppTextStyles.heading2())),
-      body: appProvider.isLoading
+      appBar: AppBar(title: Text(isStartup ? 'Applicants' : 'Applications', style: AppTextStyles.heading2())),
+      body: role == UserRole.admin
+          ? const EmptyState(
+              icon: Icons.description_outlined,
+              title: 'Nothing to track here',
+              message: 'Admin accounts don\'t receive or post applications.',
+            )
+          : appProvider.errorMessage != null
+          ? EmptyState(icon: Icons.error_outline, title: 'Could not load applications', message: appProvider.errorMessage!)
+          : appProvider.isLoading
           ? const Center(child: CircularProgressIndicator())
           : appProvider.applications.isEmpty
-              ? const EmptyState(
+              ? EmptyState(
                   icon: Icons.description_outlined,
-                  title: 'No applications yet',
-                  message: 'Explore Discover to find your first opportunity.',
+                  title: isStartup ? 'No applicants yet' : 'No applications yet',
+                  message: isStartup
+                      ? 'Applicants to any of your postings will show up here.'
+                      : 'Explore Discover to find your first opportunity.',
                 )
               : ListView.separated(
                   padding: const EdgeInsets.all(20),
                   itemCount: appProvider.applications.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) => _ApplicationCard(application: appProvider.applications[i]),
+                  itemBuilder: (context, i) => isStartup
+                      ? _ApplicantCard(application: appProvider.applications[i])
+                      : _ApplicationCard(application: appProvider.applications[i]),
                 ),
+    );
+  }
+}
+
+class _ApplicantCard extends StatelessWidget {
+  final JobApplication application;
+  const _ApplicantCard({required this.application});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ApplicantDetailScreen(application: application))),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(color: Theme.of(context).cardTheme.color, borderRadius: BorderRadius.circular(16)),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(application.studentName, style: AppTextStyles.heading3()),
+                  Text(application.opportunityTitle, style: AppTextStyles.bodySmall()),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(color: AppColors.navy.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(20)),
+              child: Text(
+                applicationStatusLabel(application.status),
+                style: AppTextStyles.bodySmall(color: AppColors.navy, weight: FontWeight.w700),
+              ),
+            ),
+            const SizedBox(width: 4),
+            const Icon(Icons.chevron_right, size: 18, color: AppColors.textMuted),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -77,7 +134,7 @@ class _ApplicationCard extends StatelessWidget {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(color: _statusColor.withOpacity(0.12), borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(color: _statusColor.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
                 child: Text(
                   applicationStatusLabel(application.status),
                   style: AppTextStyles.bodySmall(color: _statusColor, weight: FontWeight.w700),

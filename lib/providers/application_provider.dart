@@ -14,16 +14,29 @@ class ApplicationProvider extends ChangeNotifier {
 
   List<JobApplication> applications = [];
   bool isLoading = true;
+  String? errorMessage;
   StreamSubscription<List<JobApplication>>? _sub;
 
-  void listenForStudent(String studentUid) {
+  void listenForStudent(String studentUid) => _listen(_service.watchApplicationsForStudent(studentUid));
+
+  void listenForStartup(String startupId) => _listen(_service.watchApplicationsForStartup(startupId));
+
+  void _listen(Stream<List<JobApplication>> stream) {
     _sub?.cancel();
     isLoading = true;
-    _sub = _service.watchApplicationsForStudent(studentUid).listen((items) {
-      applications = items;
-      isLoading = false;
-      notifyListeners();
-    });
+    errorMessage = null;
+    _sub = stream.listen(
+      (items) {
+        applications = items;
+        isLoading = false;
+        notifyListeners();
+      },
+      onError: (Object e) {
+        isLoading = false;
+        errorMessage = e.toString();
+        notifyListeners();
+      },
+    );
   }
 
   int countByStatus(ApplicationStatus status) => applications.where((a) => a.status == status).length;
@@ -52,10 +65,6 @@ class ApplicationProvider extends ChangeNotifier {
     );
     await _service.submitApplication(application);
     return true;
-  }
-
-  Stream<List<JobApplication>> applicantsFor(String opportunityId) {
-    return _service.watchApplicationsForOpportunity(opportunityId);
   }
 
   Future<void> updateStatus(String applicationId, ApplicationStatus status) {

@@ -117,8 +117,8 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 10),
             _MaterialTile(
               icon: Icons.description,
-              title: profile.cvFileName ?? 'CV / Resume',
-              subtitle: profile.cvUrl != null ? 'Uploaded — visible to startups you apply to' : 'Not uploaded yet',
+              title: 'CV / Resume',
+              subtitle: profile.cvUrl != null ? 'Link added — visible to startups you apply to' : 'Not added yet',
               done: profile.cvUrl != null,
             ),
             const SizedBox(height: 10),
@@ -169,6 +169,9 @@ class _StartupProfileSection extends StatelessWidget {
     return StreamBuilder<Startup?>(
       stream: FirestoreService().watchStartup(startupId),
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Padding(padding: const EdgeInsets.only(top: 20), child: Text('Could not load startup profile: ${snapshot.error}'));
+        }
         final startup = snapshot.data;
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Padding(padding: EdgeInsets.only(top: 20), child: Center(child: CircularProgressIndicator()));

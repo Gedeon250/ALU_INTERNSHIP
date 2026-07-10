@@ -27,7 +27,6 @@ class UserProfile {
   final String? bio;
   final List<String> skills;
   final String? cvUrl;
-  final String? cvFileName;
   final String? portfolioUrl;
   final String? linkedinUrl;
   final String? githubUrl;
@@ -46,7 +45,6 @@ class UserProfile {
     this.bio,
     this.skills = const [],
     this.cvUrl,
-    this.cvFileName,
     this.portfolioUrl,
     this.linkedinUrl,
     this.githubUrl,
@@ -67,7 +65,6 @@ class UserProfile {
       bio: map['bio'],
       skills: List<String>.from(map['skills'] ?? const []),
       cvUrl: map['cvUrl'],
-      cvFileName: map['cvFileName'],
       portfolioUrl: map['portfolioUrl'],
       linkedinUrl: map['linkedinUrl'],
       githubUrl: map['githubUrl'],
@@ -88,7 +85,6 @@ class UserProfile {
       'bio': bio,
       'skills': skills,
       'cvUrl': cvUrl,
-      'cvFileName': cvFileName,
       'portfolioUrl': portfolioUrl,
       'linkedinUrl': linkedinUrl,
       'githubUrl': githubUrl,
@@ -106,7 +102,6 @@ class UserProfile {
     String? bio,
     List<String>? skills,
     String? cvUrl,
-    String? cvFileName,
     String? portfolioUrl,
     String? linkedinUrl,
     String? githubUrl,
@@ -124,7 +119,6 @@ class UserProfile {
       bio: bio ?? this.bio,
       skills: skills ?? this.skills,
       cvUrl: cvUrl ?? this.cvUrl,
-      cvFileName: cvFileName ?? this.cvFileName,
       portfolioUrl: portfolioUrl ?? this.portfolioUrl,
       linkedinUrl: linkedinUrl ?? this.linkedinUrl,
       githubUrl: githubUrl ?? this.githubUrl,

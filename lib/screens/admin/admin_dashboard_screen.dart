@@ -20,6 +20,9 @@ class AdminDashboardScreen extends StatelessWidget {
       body: StreamBuilder<List<Startup>>(
         stream: service.watchAllStartups(),
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(child: Text('Could not load startups: ${snapshot.error}'));
+          }
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }

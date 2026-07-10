@@ -2,13 +2,10 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
-    // CVs and portfolio files: any signed-in user can read (startups need
-    // to view applicant CVs); only the owning student can write their own.
-    match /cvs/{uid}/{fileName} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
-    }
-
+    // Portfolio files: any signed-in user can read (startups need to
+    // view applicant portfolios); only the owning student can write
+    // their own. CVs are a link field on UserProfile, not a Storage
+    // upload — see storage_service.dart.
     match /portfolios/{uid}/{fileName} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == uid;

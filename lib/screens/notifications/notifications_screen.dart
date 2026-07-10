@@ -30,7 +30,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text('Notifications', style: AppTextStyles.heading2())),
-      body: provider.isLoading
+      body: provider.errorMessage != null
+          ? EmptyState(icon: Icons.error_outline, title: 'Could not load notifications', message: provider.errorMessage!)
+          : provider.isLoading
           ? const Center(child: CircularProgressIndicator())
           : feed.isEmpty
           ? const EmptyState(

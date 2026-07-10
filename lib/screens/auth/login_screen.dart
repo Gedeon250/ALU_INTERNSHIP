@@ -82,18 +82,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
                       if (_emailController.text.isEmpty) {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter your email above first')));
+                        messenger.showSnackBar(const SnackBar(content: Text('Enter your email above first')));
                         return;
                       }
                       try {
                         await context.read<AppAuthProvider>().resetPassword(_emailController.text.trim());
                         if (!mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Password reset email sent')));
+                        messenger.showSnackBar(const SnackBar(content: Text('Password reset email sent')));
                       } catch (e) {
                         if (!mounted) return;
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(const SnackBar(content: Text('Could not send reset email. Check the address and try again.')));
+                        messenger.showSnackBar(const SnackBar(content: Text('Could not send reset email. Check the address and try again.')));
                       }
                     },
                     child: const Text('Forgot password?'),

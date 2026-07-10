@@ -8,6 +8,7 @@ import '../../widgets/empty_state.dart';
 import '../../widgets/opportunity_card.dart';
 import '../../widgets/shimmer_card.dart';
 import 'opportunity_detail_screen.dart';
+import 'startups_showcase_screen.dart';
 
 const _categories = ['All Roles', 'Software', 'Marketing', 'Design', 'Research', 'Business'];
 
@@ -77,7 +78,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ],
           ),
           const SizedBox(height: 14),
-          if (oppProvider.isLoading)
+          if (oppProvider.errorMessage != null)
+            EmptyState(
+              icon: Icons.error_outline,
+              title: 'Could not load opportunities',
+              message: oppProvider.errorMessage!,
+            )
+          else if (oppProvider.isLoading)
             const Column(children: [ShimmerOpportunityCard(), ShimmerOpportunityCard(), ShimmerOpportunityCard()])
           else if (opportunities.isEmpty)
             const EmptyState(
@@ -115,7 +122,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StartupsShowcaseScreen())),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [Text('Explore Founders'), SizedBox(width: 6), Icon(Icons.arrow_forward, size: 16)],

@@ -150,7 +150,7 @@ class _SlideView extends StatelessWidget {
                   gradient: const LinearGradient(colors: [AppColors.navy, AppColors.navyDark], begin: Alignment.topLeft, end: Alignment.bottomRight),
                   borderRadius: BorderRadius.circular(24),
                 ),
-                child: Center(child: Icon(slide.icon, color: Colors.white.withOpacity(0.85), size: 84)),
+                child: Center(child: Icon(slide.icon, color: Colors.white.withValues(alpha: 0.85), size: 84)),
               ),
               Positioned(
                 top: 16,
@@ -165,7 +165,7 @@ class _SlideView extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardTheme.color,
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 12, offset: const Offset(0, 4))],
+                    boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 12, offset: const Offset(0, 4))],
                   ),
                   child: Row(
                     children: [
@@ -207,7 +207,7 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: Colors.white.withOpacity(0.95), borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

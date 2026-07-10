@@ -36,9 +36,43 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           _SectionLabel('ACCOUNT'),
-          _SettingsTile(icon: Icons.lock_outline, title: 'Change Password', onTap: () {}),
-          _SettingsTile(icon: Icons.privacy_tip_outlined, title: 'Privacy Policy', onTap: () {}),
-          _SettingsTile(icon: Icons.help_outline, title: 'Help & Support', onTap: () {}),
+          _SettingsTile(
+            icon: Icons.lock_outline,
+            title: 'Change Password',
+            onTap: () async {
+              final email = context.read<AppAuthProvider>().profile?.email;
+              if (email == null) return;
+              final messenger = ScaffoldMessenger.of(context);
+              try {
+                await context.read<AppAuthProvider>().resetPassword(email);
+                messenger.showSnackBar(SnackBar(content: Text('Password reset link sent to $email')));
+              } catch (e) {
+                messenger.showSnackBar(const SnackBar(content: Text('Could not send reset email. Try again later.')));
+              }
+            },
+          ),
+          _SettingsTile(
+            icon: Icons.privacy_tip_outlined,
+            title: 'Privacy Policy',
+            onTap: () => _showInfoDialog(
+              context,
+              'Privacy Policy',
+              'ALU Internships stores your profile, application, and posting data in Firebase to run the '
+                  'matching and application features you see in the app. Your CV link and portfolio link are '
+                  'only shared with startups you actually apply to. This is a student project — no data is sold '
+                  'or shared with third parties.',
+            ),
+          ),
+          _SettingsTile(
+            icon: Icons.help_outline,
+            title: 'Help & Support',
+            onTap: () => _showInfoDialog(
+              context,
+              'Help & Support',
+              'Having trouble with the app? Reach out to the ALU Internships team at support@alustudent.com '
+                  'and describe what you were trying to do — screenshots help a lot.',
+            ),
+          ),
           const SizedBox(height: 20),
           _SectionLabel('ABOUT'),
           _SettingsTile(icon: Icons.info_outline, title: 'App Version', trailing: Text('1.0.0', style: AppTextStyles.bodySmall())),
@@ -58,6 +92,17 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showInfoDialog(BuildContext context, String title, String body) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close'))],
       ),
     );
   }

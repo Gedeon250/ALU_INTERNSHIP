@@ -21,6 +21,7 @@ class NotificationsProvider extends ChangeNotifier {
   DateTime? _lastSeenAt;
   String? _uid;
   bool isLoading = true;
+  String? errorMessage;
   StreamSubscription<List<JobApplication>>? _sub;
 
   List<JobApplication> get feed {
@@ -44,18 +45,26 @@ class NotificationsProvider extends ChangeNotifier {
     _lastSeenAt = ms != null ? DateTime.fromMillisecondsSinceEpoch(ms) : null;
 
     _sub?.cancel();
-    _sub = _service.watchApplicationsForStudent(uid).listen((items) {
-      for (final a in items) {
-        final previous = _lastKnownStatus[a.id];
-        if (previous != null && previous != a.status) {
-          _statusChangeController.add(a);
+    errorMessage = null;
+    _sub = _service.watchApplicationsForStudent(uid).listen(
+      (items) {
+        for (final a in items) {
+          final previous = _lastKnownStatus[a.id];
+          if (previous != null && previous != a.status) {
+            _statusChangeController.add(a);
+          }
+          _lastKnownStatus[a.id] = a.status;
         }
-        _lastKnownStatus[a.id] = a.status;
-      }
-      _apps = items;
-      isLoading = false;
-      notifyListeners();
-    });
+        _apps = items;
+        isLoading = false;
+        notifyListeners();
+      },
+      onError: (Object e) {
+        isLoading = false;
+        errorMessage = e.toString();
+        notifyListeners();
+      },
+    );
   }
 
   Future<void> markAllSeen() async {

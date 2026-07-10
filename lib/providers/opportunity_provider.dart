@@ -15,6 +15,7 @@ class OpportunityProvider extends ChangeNotifier {
   String selectedCategory = 'All Roles';
   String searchQuery = '';
   bool isLoading = true;
+  String? errorMessage;
 
   StreamSubscription<List<Opportunity>>? _sub;
   StreamSubscription<List<String>>? _savedSub;
@@ -36,11 +37,23 @@ class OpportunityProvider extends ChangeNotifier {
   void listen({String? studentUid}) {
     _sub?.cancel();
     isLoading = true;
-    _sub = _service.watchOpportunities().listen((items) {
-      _all = items;
-      isLoading = false;
-      notifyListeners();
-    });
+    errorMessage = null;
+    _sub = _service.watchOpportunities().listen(
+      (items) {
+        _all = items;
+        isLoading = false;
+        notifyListeners();
+      },
+      onError: (Object e) {
+        // Without this, a stream error (e.g. a missing Firestore index or
+        // a rules issue) leaves isLoading stuck at true forever — Discover
+        // just spins/shimmers indefinitely with no indication anything
+        // went wrong.
+        isLoading = false;
+        errorMessage = e.toString();
+        notifyListeners();
+      },
+    );
 
     if (studentUid != null) {
       _savedSub?.cancel();

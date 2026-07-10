@@ -24,7 +24,7 @@ class _PostOpportunityScreenState extends State<PostOpportunityScreen> {
   final _durationController = TextEditingController(text: '3 Months');
   final _slotsController = TextEditingController(text: '1');
   final _skillController = TextEditingController();
-  List<String> _skills = [];
+  final List<String> _skills = [];
   String _category = _categories.first;
   WorkMode _workMode = WorkMode.remote;
   bool _isPaid = true;

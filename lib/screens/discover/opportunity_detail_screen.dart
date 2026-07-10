@@ -25,6 +25,9 @@ class OpportunityDetailScreen extends StatelessWidget {
       body: StreamBuilder<Opportunity?>(
         stream: service.watchOpportunity(opportunityId),
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(child: Text('Could not load this opportunity: ${snapshot.error}'));
+          }
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }

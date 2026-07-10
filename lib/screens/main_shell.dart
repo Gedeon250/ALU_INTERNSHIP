@@ -42,6 +42,8 @@ class _MainShellState extends State<MainShell> {
       final notifications = context.read<NotificationsProvider>();
       notifications.listenForStudent(profile.uid);
       notifications.statusChanges.listen(_showStatusChangeToast);
+    } else if (profile.role == UserRole.startup) {
+      context.read<ApplicationProvider>().listenForStartup(profile.startupId ?? profile.uid);
     }
   }
 
@@ -72,9 +74,21 @@ class _MainShellState extends State<MainShell> {
       const ProfileScreen(),
     ];
 
+    final (homeLabel, homeIcon, homeIconActive) = switch (role) {
+      UserRole.admin => ('Admin', Icons.verified_user_outlined, Icons.verified_user),
+      UserRole.startup => ('Postings', Icons.work_outline, Icons.work),
+      _ => ('Home', Icons.home_outlined, Icons.home),
+    };
+
     return Scaffold(
       body: IndexedStack(index: _index, children: screens),
-      bottomNavigationBar: AppBottomNav(currentIndex: _index, onTap: (i) => setState(() => _index = i)),
+      bottomNavigationBar: AppBottomNav(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        homeLabel: homeLabel,
+        homeIcon: homeIcon,
+        homeIconActive: homeIconActive,
+      ),
     );
   }
 }

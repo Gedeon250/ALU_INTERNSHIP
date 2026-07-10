@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:file_picker/file_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -29,6 +28,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late TextEditingController _nameController;
   late TextEditingController _bioController;
   late TextEditingController _majorController;
+  late TextEditingController _cvUrlController;
   late TextEditingController _portfolioController;
   late TextEditingController _linkedinController;
   late TextEditingController _githubController;
@@ -36,7 +36,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   List<String> _skills = [];
 
   bool _savingPhoto = false;
-  bool _savingCv = false;
   bool _saving = false;
 
   @override
@@ -46,6 +45,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _nameController = TextEditingController(text: p.name);
     _bioController = TextEditingController(text: p.bio ?? '');
     _majorController = TextEditingController(text: p.major ?? '');
+    _cvUrlController = TextEditingController(text: p.cvUrl ?? '');
     _portfolioController = TextEditingController(text: p.portfolioUrl ?? '');
     _linkedinController = TextEditingController(text: p.linkedinUrl ?? '');
     _githubController = TextEditingController(text: p.githubUrl ?? '');
@@ -54,7 +54,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Future<void> _pickPhoto() async {
     final image = await _imagePicker.pickImage(source: ImageSource.gallery, imageQuality: 80);
-    if (image == null) return;
+    if (image == null || !mounted) return;
     final uid = context.read<AppAuthProvider>().profile!.uid;
     setState(() => _savingPhoto = true);
     try {
@@ -64,24 +64,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_friendlyUploadError(e))));
     } finally {
       if (mounted) setState(() => _savingPhoto = false);
-    }
-  }
-
-  Future<void> _pickCv() async {
-    final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['pdf', 'doc', 'docx']);
-    if (result == null || result.files.single.path == null) return;
-    final uid = context.read<AppAuthProvider>().profile!.uid;
-    final file = File(result.files.single.path!);
-    final fileName = result.files.single.name;
-    setState(() => _savingCv = true);
-    try {
-      final url = await _storageService.uploadCv(uid: uid, file: file, fileName: fileName);
-      await _firestoreService.updateUserProfile(uid, {'cvUrl': url, 'cvFileName': fileName});
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('CV uploaded successfully')));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_friendlyUploadError(e))));
-    } finally {
-      if (mounted) setState(() => _savingCv = false);
     }
   }
 
@@ -124,6 +106,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         'name': _nameController.text.trim(),
         'bio': _bioController.text.trim(),
         'major': _majorController.text.trim(),
+        'cvUrl': _cvUrlController.text.trim().isEmpty ? null : _cvUrlController.text.trim(),
         'portfolioUrl': _portfolioController.text.trim().isEmpty ? null : _portfolioController.text.trim(),
         'linkedinUrl': _linkedinController.text.trim().isEmpty ? null : _linkedinController.text.trim(),
         'githubUrl': _githubController.text.trim().isEmpty ? null : _githubController.text.trim(),
@@ -219,30 +202,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
           Text('CV / RESUME', style: AppTextStyles.caption()),
           const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardTheme.color,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Theme.of(context).dividerColor),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.description, color: AppColors.navy),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    profile.cvFileName ?? 'No CV uploaded yet',
-                    style: AppTextStyles.body(weight: FontWeight.w600),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                _savingCv
-                    ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : TextButton(onPressed: _pickCv, child: Text(profile.cvUrl != null ? 'Replace' : 'Upload')),
-              ],
-            ),
+          TextField(
+            controller: _cvUrlController,
+            decoration: const InputDecoration(hintText: 'Link to your CV (Google Drive, Dropbox, etc.)'),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Paste a share link — make sure it\'s set to "Anyone with the link can view".',
+            style: AppTextStyles.bodySmall(),
           ),
           const SizedBox(height: 24),
 

@@ -39,7 +39,7 @@ class OpportunityCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: (isDark ? Colors.black : AppColors.navy).withOpacity(0.06),
+              color: (isDark ? Colors.black : AppColors.navy).withValues(alpha: 0.06),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),

@@ -81,7 +81,7 @@ class _ApplyFormScreenState extends State<ApplyFormScreen> {
             const SizedBox(height: 10),
             _MaterialRow(
               icon: Icons.description,
-              label: hasCv ? profile!.cvFileName ?? 'CV uploaded' : 'No CV uploaded',
+              label: hasCv ? 'CV link added' : 'No CV link added',
               ok: hasCv,
             ),
             const SizedBox(height: 8),
@@ -111,7 +111,7 @@ class _ApplyFormScreenState extends State<ApplyFormScreen> {
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditProfileScreen())),
-                child: const Text('Upload CV Now'),
+                child: const Text('Add CV Link Now'),
               ),
             ],
             const SizedBox(height: 28),
