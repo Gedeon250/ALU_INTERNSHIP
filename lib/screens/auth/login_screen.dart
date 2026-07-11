@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../providers/auth_provider.dart';
 import '../main_shell.dart';
+import 'google_role_selection_screen.dart';
 import 'role_selection_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -29,6 +30,18 @@ class _LoginScreenState extends State<LoginScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(auth.errorMessage ?? 'Login failed')));
     }
+  }
+
+  Future<void> _continueWithGoogle() async {
+    final auth = context.read<AppAuthProvider>();
+    final result = await auth.signInWithGoogle();
+    if (!mounted || result.canceled) return;
+    if (!result.success) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(auth.errorMessage ?? 'Google sign-in failed')));
+      return;
+    }
+    final destination = result.isNewUser ? const GoogleRoleSelectionScreen() : const MainShell();
+    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => destination), (route) => false);
   }
 
   @override
@@ -109,6 +122,33 @@ class _LoginScreenState extends State<LoginScreen> {
                         : const Text('Log In'),
                   ),
                 ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(child: Divider(color: Theme.of(context).dividerColor)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text('or', style: AppTextStyles.bodySmall()),
+                    ),
+                    Expanded(child: Divider(color: Theme.of(context).dividerColor)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Builder(builder: (context) {
+                  final fg = Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+                  return SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: auth.isLoading ? null : _continueWithGoogle,
+                      icon: Icon(Icons.g_mobiledata, size: 28, color: fg),
+                      label: const Text('Continue with Google'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: fg,
+                        side: BorderSide(color: Theme.of(context).dividerColor),
+                      ),
+                    ),
+                  );
+                }),
                 const SizedBox(height: 20),
                 Center(
                   child: TextButton(

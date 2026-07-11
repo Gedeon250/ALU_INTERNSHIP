@@ -12,7 +12,20 @@
           "package_name": "com.example.alu_internships"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "743429909210-fn1nmb8r354v8j2f19s8ojvuo5j5mlqt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.alu_internships",
+            "certificate_hash": "0c451b13b7d22bd02cdac6e78b5379727f584c34"
+          }
+        },
+        {
+          "client_id": "743429909210-56pa0p6ho3i5pn3lv4coocn3hea6n5g9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAB3YFiqhX2whN11DEXj_2rtX76fcbOj5Q"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "743429909210-56pa0p6ho3i5pn3lv4coocn3hea6n5g9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "743429909210-aijike1mvdd4go14845el5hkut0ei5tr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.aluInternships"
+              }
+            }
+          ]
         }
       }
     }

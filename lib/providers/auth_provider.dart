@@ -73,6 +73,45 @@ class AppAuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<({bool success, bool isNewUser, bool canceled})> signInWithGoogle() async {
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+    try {
+      final credential = await _authService.signInWithGoogle();
+      final isNewUser = credential.additionalUserInfo?.isNewUser ?? false;
+      return (success: true, isNewUser: isNewUser, canceled: false);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'sign_in_canceled') {
+        return (success: false, isNewUser: false, canceled: true);
+      }
+      errorMessage = _friendlyError(e.code);
+      return (success: false, isNewUser: false, canceled: false);
+    } catch (e) {
+      errorMessage = 'Google sign-in failed. Try again.';
+      return (success: false, isNewUser: false, canceled: false);
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> completeGoogleSignUp(UserRole role) async {
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await _authService.completeGoogleProfile(role: role);
+      return true;
+    } catch (e) {
+      errorMessage = 'Could not finish setting up your account. Try again.';
+      return false;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> signOut() => _authService.signOut();
 
   Future<void> resetPassword(String email) => _authService.sendPasswordReset(email);

@@ -41,6 +41,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '743429909210',
     projectId: 'alu-internships-v2',
     storageBucket: 'alu-internships-v2.firebasestorage.app',
+    androidClientId: '743429909210-fn1nmb8r354v8j2f19s8ojvuo5j5mlqt.apps.googleusercontent.com',
+    iosClientId: '743429909210-aijike1mvdd4go14845el5hkut0ei5tr.apps.googleusercontent.com',
     iosBundleId: 'com.example.aluInternships',
   );
 }
