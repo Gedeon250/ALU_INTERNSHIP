@@ -5,9 +5,6 @@ import '../core/theme/app_text_styles.dart';
 import '../models/opportunity.dart';
 import 'skill_chip.dart';
 
-/// The core reusable card shown in Discover, Home > Recommended, and
-/// Saved Opportunities. Matches the reference: logo thumbnail, category
-/// pill, skill chips, verified badge, red "Apply Now" CTA.
 class OpportunityCard extends StatelessWidget {
   final Opportunity opportunity;
   final bool isSaved;

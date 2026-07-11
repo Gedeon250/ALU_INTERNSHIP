@@ -27,12 +27,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final auth = context.watch<AppAuthProvider>();
     final oppProvider = context.watch<OpportunityProvider>();
-    // Derived live from the same application stream MainShell already
-    // keeps active for students, instead of a one-off fetch in initState
-    // — that fetch ran once when HomeScreen first mounted and, if the
-    // auth profile hadn't loaded yet at that exact moment, silently gave
-    // up and never retried, leaving these stats stuck at 0 forever even
-    // after applications existed and got accepted/interviewed.
     final appProvider = context.watch<ApplicationProvider>();
     final applied = appProvider.applications.length;
     final interviewing =

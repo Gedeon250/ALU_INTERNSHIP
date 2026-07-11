@@ -15,9 +15,6 @@ UserRole roleFromString(String value) {
 
 String roleToString(UserRole role) => role.name;
 
-/// Represents both students and startup-owner accounts.
-/// Startup-only fields (startupId) are null for students.
-/// Student-only fields (cvUrl, portfolioUrl, skills) are optional for startups.
 class UserProfile {
   final String uid;
   final String name;
@@ -32,7 +29,7 @@ class UserProfile {
   final String? githubUrl;
   final String? major;
   final int? yearOfStudy;
-  final String? startupId; // set if role == startup (owner link)
+  final String? startupId;
   final bool onboardingComplete;
   final DateTime? createdAt;
 
@@ -130,7 +127,6 @@ class UserProfile {
     );
   }
 
-  /// Profile completeness score, shown as a progress bar in Profile screen.
   double get completeness {
     int filled = 0;
     const total = 7;

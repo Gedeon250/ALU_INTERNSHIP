@@ -5,10 +5,6 @@ import '../models/opportunity.dart';
 import '../models/user_profile.dart';
 import '../services/firestore_service.dart';
 
-/// Drives the "Applications" tab and the apply form. The student's
-/// CV/portfolio links are pulled straight from their UserProfile at
-/// submission time, so a startup reviewing an application always sees
-/// the CV the student had on file when they applied.
 class ApplicationProvider extends ChangeNotifier {
   final FirestoreService _service = FirestoreService();
 

@@ -32,11 +32,11 @@ class Opportunity {
   final bool startupVerified;
   final String title;
   final String description;
-  final String category; // Software, Marketing, Research, Design, Business...
+  final String category;
   final List<String> skillsNeeded;
   final WorkMode workMode;
   final String location;
-  final String duration; // e.g. "3 Months"
+  final String duration;
   final bool isPaid;
   final int slotsAvailable;
   final DateTime? deadline;
@@ -106,8 +106,6 @@ class Opportunity {
     };
   }
 
-  /// Simple skill-match score against a student's skill list (0.0 - 1.0),
-  /// used to power "Recommended for you" on the Home screen.
   double matchScore(List<String> studentSkills) {
     if (skillsNeeded.isEmpty || studentSkills.isEmpty) return 0.0;
     final needed = skillsNeeded.map((s) => s.toLowerCase()).toSet();

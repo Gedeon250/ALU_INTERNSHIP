@@ -3,10 +3,6 @@ import '../models/application.dart';
 import '../models/opportunity.dart';
 import '../models/startup.dart';
 
-/// All Firestore reads/writes for opportunities, startups, applications,
-/// and saved/bookmarked opportunities live here. Screens never talk to
-/// FirebaseFirestore directly — they go through this service via the
-/// Provider classes, which keeps the data layer swappable and testable.
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
@@ -15,11 +11,6 @@ class FirestoreService {
   CollectionReference get _applications => _db.collection('applications');
   CollectionReference get _users => _db.collection('users');
 
-  // ---------------- Opportunities ----------------
-
-  /// Live stream of active opportunities, newest first. Firestore's
-  /// snapshot listener is what makes the Discover feed update in
-  /// real time the instant a startup posts a new role.
   Stream<List<Opportunity>> watchOpportunities({String? category}) {
     Query query = _opportunities
         .where('isActive', isEqualTo: true)
@@ -64,8 +55,6 @@ class FirestoreService {
 
   Future<void> deleteOpportunity(String id) => _opportunities.doc(id).delete();
 
-  // ---------------- Startups ----------------
-
   Future<String> createStartup(Startup startup) async {
     final doc = await _startups.add(startup.toMap());
     return doc.id;
@@ -97,8 +86,6 @@ class FirestoreService {
               .toList(),
         );
   }
-
-  // ---------------- Applications ----------------
 
   Future<String> submitApplication(JobApplication application) async {
     final doc = await _applications.add(application.toMap());
@@ -144,9 +131,6 @@ class FirestoreService {
     return snap.docs.isNotEmpty;
   }
 
-  // ---------------- Saved / bookmarked opportunities ----------------
-  // Stored as a subcollection: users/{uid}/saved/{opportunityId}
-
   Future<void> toggleSaved(
       String uid, String opportunityId, bool isSaved) async {
     final ref = _users.doc(uid).collection('saved').doc(opportunityId);
@@ -164,8 +148,6 @@ class FirestoreService {
         .snapshots()
         .map((snap) => snap.docs.map((d) => d.id).toList());
   }
-
-  // ---------------- Profile updates ----------------
 
   Future<void> updateUserProfile(String uid, Map<String, dynamic> data) =>
       _users.doc(uid).update(data);

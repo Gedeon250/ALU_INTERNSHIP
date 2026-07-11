@@ -6,10 +6,6 @@ import '../../models/startup.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/empty_state.dart';
 
-/// Read-only browse of verified startups — what "Explore Founders" on
-/// Discover actually opens into. Unverified/rejected startups aren't
-/// shown here since this is the public-facing trust signal; a student
-/// still meets an unverified startup's postings through Discover itself.
 class StartupsShowcaseScreen extends StatelessWidget {
   const StartupsShowcaseScreen({super.key});
 

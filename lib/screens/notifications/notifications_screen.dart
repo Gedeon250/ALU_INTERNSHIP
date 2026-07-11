@@ -17,7 +17,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   void initState() {
     super.initState();
-    // Opening the screen is the "read" action — clears the unread badge.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<NotificationsProvider>().markAllSeen();
     });

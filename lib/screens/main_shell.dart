@@ -14,12 +14,6 @@ import 'home/home_screen.dart';
 import 'profile/profile_screen.dart';
 import 'startup/startup_dashboard_screen.dart';
 
-/// Hosts the four bottom-nav tabs. For startup accounts, the Home tab
-/// becomes the Startup Dashboard; for admin accounts, it becomes the
-/// startup verification queue. Applications/notifications listeners
-/// are started here (not lazily per-tab) so the unread badge and the
-/// live status-change toast work app-wide, not just while the
-/// Applications tab happens to be open.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 

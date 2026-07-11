@@ -36,7 +36,6 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     final authProvider = context.read<AppAuthProvider>();
-    // Wait briefly for auth state to resolve if still unknown.
     int attempts = 0;
     while (authProvider.status == AuthStatus.unknown && attempts < 20) {
       await Future.delayed(const Duration(milliseconds: 100));

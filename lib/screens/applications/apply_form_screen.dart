@@ -7,11 +7,6 @@ import '../../providers/application_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../profile/edit_profile_screen.dart';
 
-/// The apply flow deliberately surfaces the student's CV/portfolio
-/// status BEFORE letting them submit — a startup can only evaluate a
-/// candidate through what's on their profile, so an incomplete profile
-/// is blocked here with a direct link to fix it, rather than allowing
-/// a hollow application to go through silently.
 class ApplyFormScreen extends StatefulWidget {
   final Opportunity opportunity;
   const ApplyFormScreen({super.key, required this.opportunity});

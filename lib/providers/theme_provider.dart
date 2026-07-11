@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Persists dark mode preference across app restarts using
-/// shared_preferences, lifted to the top of the widget tree via
-/// MaterialApp — same pattern used in the earlier Flutter coursework.
 class ThemeProvider extends ChangeNotifier {
   static const _key = 'isDarkMode';
   bool isDarkMode = false;

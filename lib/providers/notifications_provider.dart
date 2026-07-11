@@ -4,12 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/application.dart';
 import '../services/firestore_service.dart';
 
-/// In-app substitute for push notifications: FCM would need a Cloud
-/// Function (Blaze plan) to fire on status changes server-side, which
-/// this project deliberately stays off of. Instead this watches the
-/// same applications stream the Applications tab already uses, and
-/// surfaces status changes live while the app is open, plus an unread
-/// count backed by a locally persisted "last seen" timestamp.
 class NotificationsProvider extends ChangeNotifier {
   final FirestoreService _service = FirestoreService();
   final _statusChangeController = StreamController<JobApplication>.broadcast();

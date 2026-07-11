@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import '../core/theme/app_colors.dart';
 
-/// Skeleton loader shown while Firestore opportunity data streams in,
-/// instead of a plain spinner — makes loading feel intentional rather
-/// than like the app is stuck.
 class ShimmerOpportunityCard extends StatelessWidget {
   const ShimmerOpportunityCard({super.key});
 

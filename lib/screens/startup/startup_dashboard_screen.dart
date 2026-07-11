@@ -88,12 +88,6 @@ class _PostingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Filtered from the startup-wide applications stream (already active
-    // via MainShell's listenForStartup) instead of opening a fresh
-    // per-card Firestore query — a query filtered by opportunityId alone
-    // can't satisfy firestore.rules' studentUid/startupId check, since
-    // Firestore can't prove the rule holds for a filter it doesn't
-    // reference, so that query was rejected outright with permission-denied.
     final applicants = context.watch<ApplicationProvider>().applications.where((a) => a.opportunityId == opportunity.id).toList();
     final statusColor = opportunity.isActive ? AppColors.success : AppColors.textMuted;
 

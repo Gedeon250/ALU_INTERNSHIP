@@ -5,9 +5,6 @@ import '../../models/startup.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/empty_state.dart';
 
-/// The rubric-named "startup verification admin screen": a Pending
-/// Startups list an admin can approve/reject from inside the app,
-/// instead of editing status by hand in Firestore Console.
 class AdminDashboardScreen extends StatelessWidget {
   const AdminDashboardScreen({super.key});
 

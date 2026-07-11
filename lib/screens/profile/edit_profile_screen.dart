@@ -10,9 +10,6 @@ import '../../services/firestore_service.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/skill_chip.dart';
 
-/// This screen is the core of "hireability" for a student: it's where
-/// their CV, portfolio link, and skills get attached to their profile
-/// so that when they apply, a startup has something real to evaluate.
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -67,11 +64,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     }
   }
 
-  /// Firebase Storage errors reach here as raw FirebaseException codes
-  /// (e.g. this project intentionally stays on the free Spark plan,
-  /// where Storage isn't provisioned — every upload fails with some
-  /// storage-side error). Map to something a user can actually act on
-  /// instead of dumping the exception object in a SnackBar.
   String _friendlyUploadError(Object e) {
     if (e is FirebaseException) {
       switch (e.code) {

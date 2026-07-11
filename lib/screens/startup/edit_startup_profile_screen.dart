@@ -7,16 +7,6 @@ import '../../providers/auth_provider.dart';
 import '../../services/firestore_service.dart';
 import '../main_shell.dart';
 
-/// Lets a startup account fill in the fields (sector, location, about,
-/// website) that post_opportunity_screen and the Discover feed display,
-/// but which sign-up only leaves blank. Verification status is shown
-/// read-only here — it's flipped by an admin from AdminDashboardScreen,
-/// not by the startup itself.
-///
-/// With [firstRun] true, this doubles as the "Set up your startup"
-/// step shown right after startup signup: no back button, sector/
-/// location are required, and Save lands in MainShell instead of
-/// popping back to a previous screen.
 class EditStartupProfileScreen extends StatefulWidget {
   final bool firstRun;
   const EditStartupProfileScreen({super.key, this.firstRun = false});
@@ -79,8 +69,6 @@ class _EditStartupProfileScreenState extends State<EditStartupProfileScreen> {
         'website': _websiteController.text.trim().isEmpty ? null : _websiteController.text.trim(),
         'description': _descController.text.trim(),
       });
-      // users/{uid}.name is what opportunities actually read as startupName,
-      // so keep the two in sync when the startup renames itself.
       await _firestoreService.updateUserProfile(_startupId, {'name': name});
       if (!mounted) return;
       if (widget.firstRun) {

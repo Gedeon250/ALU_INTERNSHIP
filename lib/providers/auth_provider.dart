@@ -6,9 +6,6 @@ import '../services/auth_service.dart';
 
 enum AuthStatus { unknown, signedOut, signedIn }
 
-/// Single source of truth for "who is logged in and what is their
-/// profile". MainShell, Home, Profile, and the apply-flow all read
-/// this instead of re-fetching the user document themselves.
 class AppAuthProvider extends ChangeNotifier {
   final AuthService _authService = AuthService();
 

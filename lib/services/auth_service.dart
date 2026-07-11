@@ -3,9 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../models/startup.dart';
 import '../models/user_profile.dart';
 
-/// Wraps FirebaseAuth + the users/{uid} Firestore document.
-/// Keeping auth and profile creation together avoids a half-created
-/// account (auth user with no Firestore doc) if signup is interrupted.
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -37,10 +34,6 @@ class AuthService {
 
     await _db.collection('users').doc(uid).set(profile.toMap());
 
-    // Startup accounts get a matching startups/{uid} doc immediately so
-    // opportunity posting has a verification status to read from — the
-    // doc ID is the owner's uid, same convention post_opportunity_screen
-    // already assumes via `profile.startupId ?? profile.uid`.
     if (role == UserRole.startup) {
       final startup = Startup(
         id: uid,

@@ -7,12 +7,6 @@ import '../../core/theme/app_text_styles.dart';
 import '../../models/application.dart';
 import '../../providers/application_provider.dart';
 
-/// Where a startup actually reviews a single applicant — the CV link,
-/// portfolio link, and cover note gathered at apply time, plus the
-/// controls to move them through Under Review -> Interviewing ->
-/// Accepted/Rejected. Nothing in the app called
-/// ApplicationProvider.updateStatus before this screen existed, so the
-/// whole status timeline on the student side was decorative.
 class ApplicantDetailScreen extends StatefulWidget {
   final JobApplication application;
   const ApplicantDetailScreen({super.key, required this.application});
