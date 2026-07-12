@@ -148,13 +148,6 @@ not retroactively (a documented, deliberate limitation for an app with no backen
 - Applications, opportunities, and saved-bookmarks all scope reads/writes to the owning
   student/startup uid.
 
-## Verification workflow (rubric requirement)
-
-New startup accounts get a `startups/{uid}` document created automatically at signup
-(`status: "pending"`), and are walked into a required setup screen to fill in name/sector/
-location before reaching their dashboard. An admin account approves or rejects the request
-from a dedicated in-app screen (`AdminDashboardScreen`) — not a manual Firestore edit.
-
 ## In-app notifications — why not push (FCM)
 
 Real push notifications need something server-side (a Cloud Function watching Firestore) to
